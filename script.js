@@ -222,6 +222,7 @@ let currentPage = 1;
 const productContainer = document.getElementById("product-container");
 const paginationContainer = document.getElementById("pagination");
 // Hàm vẽ sản phẩm lên màn hình
+// Hàm vẽ sản phẩm lên màn hình
 function displayProducts(page) {
   if (!productContainer) return;
   productContainer.innerHTML = "";
@@ -237,7 +238,8 @@ function displayProducts(page) {
       </div>
       <div class="post-details">
         <h3 class="post-title">${item.name}</h3>
-        <p class="post-code">Mã: ${item.id} • <span class="post-price">${item.price}</span></p>
+        <div class="post-footer">
+          <p class="post-code">Mã: ${item.id} • <span class="post-price">${item.price}</span></p>
           <!-- Nút tròn dấu cộng mua hàng/sang Shopee -->
           <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="btn-add-circle" title="Mua trên Shopee">
             <i class="fa-solid fa-plus"></i>
