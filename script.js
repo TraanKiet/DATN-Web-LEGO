@@ -222,7 +222,6 @@ let currentPage = 1;
 const productContainer = document.getElementById("product-container");
 const paginationContainer = document.getElementById("pagination");
 // Hàm vẽ sản phẩm lên màn hình
-// Hàm vẽ sản phẩm lên màn hình
 function displayProducts(page) {
   if (!productContainer) return;
   productContainer.innerHTML = "";
@@ -290,3 +289,140 @@ function renderPagination() {
 // Chạy hiển thị
 displayProducts(currentPage);
 renderPagination();
+/*LOGIC GIỎ HÀNG & TÀI KHOẢN */
+let cart = [];
+const overlay = document.getElementById("overlay");
+const cartDrawer = document.getElementById("cart-drawer");
+const accountModal = document.getElementById("account-modal");
+const cartBtn = document.getElementById("cart-btn");
+const closeCartBtn = document.getElementById("close-cart");
+const accountBtn = document.getElementById("account-btn");
+const closeAccountBtn = document.getElementById("close-account");
+const cartBody = document.getElementById("cart-body");
+const cartCountEl = document.getElementById("cart-count");
+const cartTotalPriceEl = document.getElementById("cart-total-price");
+const checkoutBtn = document.getElementById("checkout-btn");
+// Mở / Đóng Giỏ hàng
+function openCart() {
+  cartDrawer.classList.add("open");
+  overlay.classList.add("active");
+  renderCart();
+}
+function closeAllModals() {
+  cartDrawer.classList.remove("open");
+  accountModal.classList.remove("open");
+  overlay.classList.remove("active");
+}
+cartBtn.addEventListener("click", openCart);
+closeCartBtn.addEventListener("click", closeAllModals);
+overlay.addEventListener("click", closeAllModals);
+// Mở Tài khoản
+accountBtn.addEventListener("click", () => {
+  accountModal.classList.add("open");
+  overlay.classList.add("active");
+});
+closeAccountBtn.addEventListener("click", closeAllModals);
+// Chuyển Tab Đăng nhập / Đăng ký
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document
+      .querySelectorAll(".tab-btn")
+      .forEach((b) => b.classList.remove("active"));
+    document
+      .querySelectorAll(".auth-form")
+      .forEach((f) => f.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(`${btn.dataset.tab}-form`).classList.add("active");
+  });
+});
+// Chuyển chuỗi "25,000đ" thành số 25000 để tính tổng
+function parsePrice(priceStr) {
+  return parseInt(priceStr.replace(/[^\d]/g, ""), 10) || 0;
+}
+function formatPrice(num) {
+  return num.toLocaleString("vi-VN") + "đ";
+}
+// Thêm sản phẩm vào giỏ theo vị trí trong mảng products
+function addToCart(productIndex) {
+  const item = products[productIndex];
+  const existing = cart.find((c) => c.index === productIndex);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ index: productIndex, ...item, qty: 1 });
+  }
+  renderCart();
+}
+function updateQty(index, delta) {
+  const target = cart.find((c) => c.index === index);
+  if (!target) return;
+  target.qty += delta;
+  if (target.qty <= 0) {
+    cart = cart.filter((c) => c.index !== index);
+  }
+  renderCart();
+}
+// Vẽ giao diện bên trong Giỏ hàng
+function renderCart() {
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+  const totalMoney = cart.reduce(
+    (sum, item) => sum + parsePrice(item.price) * item.qty,
+    0,
+  );
+  cartCountEl.innerText = totalQty;
+  cartTotalPriceEl.innerText = formatPrice(totalMoney);
+  checkoutBtn.disabled = cart.length === 0;
+  // Nếu giỏ trống -> Hiển thị gợi ý 4 mảnh LEGO đầu tiên giống hệt ảnh mẫu
+  if (cart.length === 0) {
+    const suggestions = products.slice(0, 4);
+    cartBody.innerHTML = `
+      <p class="empty-cart-title">Bắt đầu bộ sưu tập của bạn</p>
+      <div class="suggest-grid">
+        ${suggestions
+          .map(
+            (item, idx) => `
+          <div class="suggest-card">
+            <div class="suggest-thumb">
+              <img src="${item.img}" alt="${item.name}" />
+            </div>
+            <h4 class="suggest-name" title="${item.name}">${item.name}</h4>
+            <p class="suggest-price">Từ ${item.price}</p>
+            <button class="btn-suggest-add" onclick="addToCart(${idx})">+ Thêm</button>
+          </div>
+        `,
+          )
+          .join("")}
+      </div>
+    `;
+    return;
+  }
+  // Nếu đã có sản phẩm trong giỏ
+  cartBody.innerHTML = cart
+    .map(
+      (item) => `
+    <div class="cart-item">
+      <img src="${item.img}" alt="${item.name}" class="cart-item-img" />
+      <div class="cart-item-info">
+        <div class="cart-item-title">${item.name}</div>
+        <div class="cart-item-price">${item.price} (Mã: ${item.id})</div>
+        <div class="qty-controls">
+          <button class="qty-btn" onclick="updateQty(${item.index}, -1)">-</button>
+          <span>${item.qty}</span>
+          <button class="qty-btn" onclick="updateQty(${item.index}, 1)">+</button>
+          <button class="remove-item" onclick="updateQty(${item.index}, -999)">Xóa</button>
+        </div>
+      </div>
+    </div>
+  `,
+    )
+    .join("");
+}
+// Xử lý khi bấm nút Thanh toán
+checkoutBtn.addEventListener("click", () => {
+  alert(
+    "Cảm ơn bạn đã chọn mảnh tại KietStoree! Hệ thống đang chuyển hướng sang gian hàng Shopee để hoàn tất đơn hàng vì đây là bản thử nghiệm.",
+  );
+  window.open("https://shopee.vn/tuankiet_7", "_blank");
+});
+// Khởi tạo trạng thái giỏ hàng ban đầu
+renderCart();

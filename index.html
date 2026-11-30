@@ -31,10 +31,21 @@
           <i class="fa-solid fa-magnifying-glass search-icon"></i>
           <input type="text" placeholder="Tìm kiếm sản phẩm..." />
         </div>
-        <a href="#" class="tool-icon" title="Giỏ hàng">
+        <a
+          href="javascript:void(0)"
+          id="cart-btn"
+          class="tool-icon cart-icon-wrap"
+          title="Giỏ hàng"
+        >
           <i class="fa-solid fa-cart-shopping"></i>
+          <span id="cart-count" class="cart-badge">0</span>
         </a>
-        <a href="#" class="tool-icon" title="Tài khoản">
+        <a
+          href="javascript:void(0)"
+          id="account-btn"
+          class="tool-icon"
+          title="Tài khoản"
+        >
           <i class="fa-regular fa-user"></i>
         </a>
       </div>
@@ -118,6 +129,81 @@
         <p>&copy; 2026 KietStoree. Founded & Operated by Trần Tuấn Kiệt.</p>
       </div>
     </footer>
+    <!-- LỚP PHỦ MỜ NỀN (OVERLAY) -->
+    <div id="overlay" class="overlay"></div>
+    <!-- 5. NGĂN KÉO GIỎ HÀNG -->
+    <aside id="cart-drawer" class="cart-drawer">
+      <div class="cart-header">
+        <h2>Giỏ hàng</h2>
+        <button id="close-cart" class="close-btn" title="Đóng">&times;</button>
+      </div>
+      <div id="cart-body" class="cart-body">
+        <!-- Nội dung giỏ hàng hoặc gợi ý sản phẩm sẽ được JS tự động render -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total-box">
+          <span>Tổng</span>
+          <span id="cart-total-price">0đ</span>
+        </div>
+        <button id="checkout-btn" class="checkout-btn" disabled>
+          THANH TOÁN
+        </button>
+      </div>
+    </aside>
+    <!-- 6. MODAL TÀI KHOẢN (ĐĂNG NHẬP / ĐĂNG KÝ) -->
+    <div id="account-modal" class="account-modal">
+      <div class="account-box">
+        <button id="close-account" class="close-btn account-close">
+          &times;
+        </button>
+        <div class="account-tabs">
+          <button class="tab-btn active" data-tab="login">Đăng nhập</button>
+          <button class="tab-btn" data-tab="register">Đăng ký</button>
+        </div>
+        <!-- Form Đăng nhập -->
+        <form id="login-form" class="auth-form active">
+          <h3>Chào mừng trở lại KietStoree</h3>
+          <p class="auth-sub">
+            Đăng nhập để lưu mảnh LEGO yêu thích và theo dõi đơn hàng.
+          </p>
+          <div class="input-group">
+            <label>Email hoặc Số điện thoại</label>
+            <input type="text" placeholder="Nhập email hoặc SĐT..." required />
+          </div>
+          <div class="input-group">
+            <label>Mật khẩu</label>
+            <input type="password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="auth-submit-btn">ĐĂNG NHẬP</button>
+        </form>
+        <!-- Form Đăng ký -->
+        <form id="register-form" class="auth-form">
+          <h3>Tạo tài khoản Builder mới</h3>
+          <p class="auth-sub">
+            Tham gia cộng đồng sưu tầm mảnh LEGO chính hãng.
+          </p>
+          <div class="input-group">
+            <label>Họ và tên</label>
+            <input type="text" placeholder="Ví dụ: Nguyễn Văn A" required />
+          </div>
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" placeholder="example@gmail.com" required />
+          </div>
+          <div class="input-group">
+            <label>Mật khẩu</label>
+            <input
+              type="password"
+              placeholder="Tối thiểu 6 ký tự..."
+              required
+            />
+          </div>
+          <button type="submit" class="auth-submit-btn">
+            ĐĂNG KÝ TÀI KHOẢN
+          </button>
+        </form>
+      </div>
+    </div>
     <script src="script.js"></script>
   </body>
 </html>
