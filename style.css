@@ -3,10 +3,13 @@
   margin: 0;
   padding: 0;
 }
+html,
 body {
   font-family: "Segoe UI", Arial, sans-serif;
-  background-color: #fad99092; /* Tone tối dịu mắt */
+  background-color: #fad99092;
   color: #e5e7eb;
+  width: 100%;
+  overflow-x: hidden; /* Khóa cứng chiều ngang, không bao giờ xuất hiện thanh cuộn ngang */
 }
 /* 1. HEADER */
 .main-header {
@@ -118,8 +121,9 @@ body {
 }
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr); /* Ép hiển thị 5 cột bằng nhau */
-  column-gap: 20px; /* Thu hẹp khe hở giữa các sản phẩm */
+  /* Trên màn hình lớn vẫn hiện đúng 5 cột, nhưng khi thu nhỏ cửa sổ sẽ tự chia 4, 3, 2 cột chứ không tràn ngang */
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  column-gap: 20px;
   row-gap: 36px;
   margin-bottom: 50px;
 }
@@ -379,7 +383,25 @@ body {
   font-size: 13px;
   color: #737373;
 }
-/* Tự động co giãn trên màn hình nhỏ & điện thoại */
+@media (max-width: 1150px) {
+  .main-header {
+    padding: 14px 3%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .logo img {
+    height: 70px;
+  }
+  .nav-menu ul {
+    gap: 20px;
+  }
+  .search-box input {
+    width: 160px;
+  }
+  .search-box input:focus {
+    width: 190px;
+  }
+}
 @media (max-width: 900px) {
   .footer-container {
     grid-template-columns: repeat(2, 1fr);
