@@ -39,7 +39,7 @@ body {
 .nav-menu ul {
   display: flex;
   list-style: none;
-  gap: 109px; /* Khoảng cách đều và thoáng giữa 5 mục */
+  gap: 50px; /* Khoảng cách đều và thoáng giữa 5 mục */
   align-items: center;
   justify-content: center;
 }
