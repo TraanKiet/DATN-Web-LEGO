@@ -36,21 +36,33 @@ body {
   object-fit: contain;
   display: block;
 }
+/* CĂN GIỮA VÀ DÀN ĐỀU THANH MENU */
+.nav-menu {
+  flex: 1; /* Chiếm trọn khoảng trống ở giữa Logo và cụm công cụ */
+  display: flex;
+  justify-content: center; /* Căn giữa toàn bộ cụm menu */
+  padding: 0 24px; /* Tạo khoảng hở an toàn 2 bên */
+}
+
 .nav-menu ul {
   display: flex;
   list-style: none;
-  gap: 160px;
+  gap: 109px; /* Khoảng cách đều và thoáng giữa 5 mục */
   align-items: center;
+  justify-content: center;
 }
+
 .nav-menu a {
   text-decoration: none;
   color: #f3f4f6;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
+  white-space: nowrap; /* Ép chữ luôn nằm trên 1 dòng, không bao giờ bị rớt dòng */
   transition: color 0.2s;
 }
+
 .nav-menu a:hover,
 .nav-menu a.active {
   color: #facc15;

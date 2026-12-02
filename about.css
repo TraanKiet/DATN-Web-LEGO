@@ -17,12 +17,10 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 18px 5%;
-  background-color: #868c5ea2;
+  background-color: #868c5e;
   border-bottom: 1px solid #282c37;
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 100;
-  backdrop-filter: blur(6px);
 }
 
 .logo img {
@@ -31,24 +29,30 @@ body {
   object-fit: contain;
   display: block;
 }
-
+/* CĂN GIỮA VÀ DÀN ĐỀU THANH MENU */
+.nav-menu {
+  flex: 1; /* Chiếm trọn khoảng trống ở giữa Logo và cụm công cụ */
+  display: flex;
+  justify-content: center; /* Căn giữa toàn bộ cụm menu */
+  padding: 0 24px; /* Tạo khoảng hở an toàn 2 bên */
+}
 .nav-menu ul {
   display: flex;
   list-style: none;
-  gap: 100px;
+  gap: 109px; /* Khoảng cách đều và thoáng giữa 5 mục */
   align-items: center;
+  justify-content: center;
 }
-
 .nav-menu a {
   text-decoration: none;
   color: #f3f4f6;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
+  white-space: nowrap; /* Ép chữ luôn nằm trên 1 dòng, không bao giờ bị rớt dòng */
   transition: color 0.2s;
 }
-
 .nav-menu a:hover,
 .nav-menu a.active {
   color: #facc15;
@@ -468,4 +472,62 @@ body {
   .footer-container {
     grid-template-columns: 1fr;
   }
+}
+/* ================= NÚT THÊM VÀO GIỎ DƯỚI SẢN PHẨM ================= */
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn-add-cart {
+  flex: 1;
+  padding: 9px 12px;
+  background-color: #1a1d26;
+  color: #ffffff;
+  border: 1px solid #2e3440;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btn-add-cart:hover {
+  background-color: #facc15;
+  color: #111111;
+  border-color: #facc15;
+}
+
+/* Trạng thái màu xanh lá khi vừa bấm thêm thành công */
+.btn-add-cart.added {
+  background-color: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+}
+
+/* Nút phụ mở nhanh Shopee bên cạnh */
+.btn-shopee-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1.5px solid #1a1d26;
+  color: #1a1d26;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.btn-shopee-icon:hover {
+  background-color: #ee4d2d; /* Màu cam đặc trưng của Shopee */
+  border-color: #ee4d2d;
+  color: #ffffff;
 }

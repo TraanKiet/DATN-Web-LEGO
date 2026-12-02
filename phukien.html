@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phụ Kiện LEGO - KietStoree</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- 1. HEADER -->
+    <header class="main-header">
+      <div class="logo">
+        <a href="index.html">
+          <img src="images/logo.png" alt="KietStoree Logo" />
+        </a>
+      </div>
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="index.html">Mảnh LEGO</a></li>
+          <li><a href="#">LEGO Theo bộ</a></li>
+          <li><a href="#">Nhân vật</a></li>
+          <li><a href="phukien.html" class="active">Phụ kiện</a></li>
+          <li><a href="about.html">Về chúng tôi</a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Tìm phụ kiện LEGO..."
+          />
+        </div>
+        <a
+          href="javascript:void(0)"
+          id="cart-btn"
+          class="tool-icon cart-icon-wrap"
+          title="Giỏ hàng"
+        >
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="cart-count" class="cart-badge">0</span>
+        </a>
+        <a
+          href="javascript:void(0)"
+          id="account-btn"
+          class="tool-icon"
+          title="Tài khoản"
+        >
+          <i class="fa-regular fa-user"></i>
+        </a>
+      </div>
+    </header>
+    <!-- 2. MAIN: TIÊU ĐỀ DANH MỤC & LƯỚI PHỤ KIỆN -->
+    <main class="content-container">
+      <div style="text-align: center; margin-bottom: 30px; color: #1a1d26">
+        <h1
+          style="font-size: 1.8rem; font-weight: 800; text-transform: uppercase"
+        >
+          Phụ Kiện & Chi Tiết Trang Trí LEGO
+        </h1>
+        <p style="color: #4b5563; margin-top: 6px">
+          Khung cửa, kính chắn gió, vũ khí Minifigure và các phụ kiện độc đáo
+          cho mô hình của bạn
+        </p>
+      </div>
+      <div id="accessories-container" class="product-grid"></div>
+    </main>
+    <!--3. FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-col brand-col">
+          <h2 class="footer-logo">KietStoree</h2>
+          <p class="footer-desc">
+            Chuyên cung cấp mảnh LEGO chính hãng, phụ kiện lắp ráp và gạch lẻ đa
+            dạng mã Part ID cho cộng đồng đam mê sáng tạo.
+          </p>
+          <div class="social-links">
+            <a
+              href="https://shopee.vn/tuankiet_7"
+              target="_blank"
+              title="Shopee KietStoree"
+            >
+              <i class="fa-solid fa-bag-shopping"></i>
+            </a>
+            <a href="#" target="_blank" title="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="#" target="_blank" title="TikTok">
+              <i class="fa-brands fa-tiktok"></i>
+            </a>
+            <a href="#" target="_blank" title="YouTube">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>SẢN PHẨM</h3>
+          <ul>
+            <li><a href="index.html">Tất cả mảnh LEGO</a></li>
+            <li><a href="index.html">Gạch cơ bản (Bricks)</a></li>
+            <li><a href="index.html">Tấm mỏng (Plates & Tiles)</a></li>
+            <li>
+              <a href="phukien.html">Phụ kiện & Chi tiết trang trí</a>
+            </li>
+            <li><a href="#">Nhân vật (Minifigures)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>HỖ TRỢ</h3>
+          <ul>
+            <li><a href="#">Hướng dẫn tra mã Part ID</a></li>
+            <li><a href="#">Chính sách giao hàng</a></li>
+            <li><a href="#">Chính sách đổi trả</a></li>
+            <li><a href="#">Cam kết chính hãng 100%</a></li>
+            <li>
+              <a href="https://shopee.vn/tuankiet_7" target="_blank"
+                >Đặt hàng qua Shopee</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>LIÊN HỆ</h3>
+          <ul class="contact-info">
+            <li>Bình Tân, TP. Hồ Chí Minh</li>
+            <li>kietstoree.lego@gmail.com</li>
+            <li>Shopee: shopee.vn/tuankiet_7</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 KietStoree. Founded & Operated by Trần Tuấn Kiệt.</p>
+      </div>
+    </footer>
+
+    <!-- OVERLAY, GIỎ HÀNG & TÀI KHOẢN (Đồng bộ dữ liệu với trang chủ) -->
+    <div id="overlay" class="overlay"></div>
+
+    <aside id="cart-drawer" class="cart-drawer">
+      <div class="cart-header">
+        <h2>Giỏ hàng</h2>
+        <button id="close-cart" class="close-btn" title="Đóng">&times;</button>
+      </div>
+      <div id="cart-body" class="cart-body"></div>
+      <div class="cart-footer">
+        <div class="cart-total-box">
+          <span>Tổng</span>
+          <span id="cart-total-price">0đ</span>
+        </div>
+        <button id="checkout-btn" class="checkout-btn" disabled>
+          THANH TOÁN
+        </button>
+      </div>
+    </aside>
+
+    <div id="account-modal" class="account-modal">
+      <div class="account-box">
+        <button id="close-account" class="close-btn account-close">
+          &times;
+        </button>
+        <div class="account-tabs">
+          <button class="tab-btn active" data-tab="login">Đăng nhập</button>
+          <button class="tab-btn" data-tab="register">Đăng ký</button>
+        </div>
+        <form id="login-form" class="auth-form active">
+          <h3>Chào mừng trở lại KietStoree</h3>
+          <p class="auth-sub">
+            Đăng nhập để lưu mảnh LEGO yêu thích và theo dõi đơn hàng.
+          </p>
+          <div class="input-group">
+            <label>Email hoặc Số điện thoại</label>
+            <input type="text" placeholder="Nhập email hoặc SĐT..." required />
+          </div>
+          <div class="input-group">
+            <label>Mật khẩu</label>
+            <input type="password" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="auth-submit-btn">ĐĂNG NHẬP</button>
+        </form>
+        <form id="register-form" class="auth-form">
+          <h3>Tạo tài khoản Builder mới</h3>
+          <p class="auth-sub">
+            Tham gia cộng đồng sưu tầm mảnh LEGO chính hãng.
+          </p>
+          <div class="input-group">
+            <label>Họ và tên</label>
+            <input type="text" placeholder="Ví dụ: Trần Tuấn Kiệt" required />
+          </div>
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" placeholder="example@gmail.com" required />
+          </div>
+          <div class="input-group">
+            <label>Mật khẩu</label>
+            <input
+              type="password"
+              placeholder="Tối thiểu 6 ký tự..."
+              required
+            />
+          </div>
+          <button type="submit" class="auth-submit-btn">
+            ĐĂNG KÝ TÀI KHOẢN
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      // Chỉ giữ lại 2 sản phẩm phụ kiện có mã 3940 và 1686
+      const accContainer = document.getElementById("accessories-container");
+      const allowedIds = ["3940", "1686"];
+      if (accContainer && typeof products !== "undefined") {
+        const accessoryItems = products.filter((item) =>
+          allowedIds.includes(item.id),
+        );
+        accessoryItems.forEach((item) => {
+          const originalIndex = products.indexOf(item);
+          const card = document.createElement("div");
+          card.classList.add("post-item");
+          card.innerHTML = `
+            <div class="post-thumb">
+              <img src="${item.img}" alt="${item.name}" />
+            </div>
+            <div class="post-details">
+              <h3 class="post-title">${item.name}</h3>
+              <p class="post-code">Mã: ${item.id} • <span class="post-price">${item.price}</span></p>
+              <div class="card-actions">
+                <button class="btn-add-cart" onclick="handleAddProduct(${originalIndex}, this)">
+                  <i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ
+                </button>
+                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="btn-shopee-icon" title="Mua ngay trên Shopee">
+                  <i class="fa-solid fa-bag-shopping"></i>
+                </a>
+              </div>
+            </div>
+          `;
+          accContainer.appendChild(card);
+        });
+      }
+    </script>
+  </body>
+</html>
